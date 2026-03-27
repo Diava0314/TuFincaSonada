@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 await loginAdmin(email, password);
                 // onAuthChange se encargará de mostrar el panel
             } catch (err) {
+                console.error('Firebase Auth Error:', err.code, err.message);
                 let msg = 'Error al iniciar sesión.';
                 if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
                     msg = 'Correo o contraseña incorrectos.';
@@ -45,6 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     msg = 'Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo.';
                 } else if (err.code === 'auth/invalid-email') {
                     msg = 'El formato del correo no es válido.';
+                } else if (err.code === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.' || err.message?.includes('API key not valid')) {
+                    msg = '⚠️ Error de configuración: La API Key no tiene permisos de autenticación. Ve a Google Cloud Console → Credenciales → Tu API Key → Restricciones de API → Agrega "Identity Toolkit API" y "Token Service API".';
                 }
                 errorDiv.textContent = msg;
                 errorDiv.style.display = 'block';
