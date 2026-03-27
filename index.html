@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Finca Soñada - Propiedades Exclusivas en el Campo</title>
+    <meta name="description" content="Descubre la finca de tus sueños. Hermosas propiedades campestres con diseños premium y la mejor ubicación.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tu Finca Soñada - Propiedades Exclusivas en el Campo">
+    <meta property="og:description" content="Descubre la finca de tus sueños. Hermosas propiedades campestres con diseños premium y la mejor ubicación.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google Fonts: Playfair Display para títulos, Inter para el cuerpo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Estilos Globales -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">Tu Finca<span>Soñada</span></a>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">&#9776;</button>
+            <nav class="nav" id="main-nav">
+                <ul class="nav-list" id="nav-list">
+                    <li><a href="#hero" class="nav-link">Inicio</a></li>
+                    <li><a href="#propiedades" class="nav-link">Propiedades</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="#contacto" class="btn btn-primary desktop-btn">Agendar Visita</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Encuentra tu refugio en la <span>naturaleza</span></h1>
+                <p class="hero-subtitle">Descubre propiedades exclusivas y fincas campestres diseñadas para ofrecerte la paz, comodidad y el estilo de vida que mereces.</p>
+                <a href="#propiedades" class="btn btn-primary btn-large">Ver Fincas Disponibles</a>
+            </div>
+            <div class="hero-overlay"></div>
+        </section>
+
+        <section id="propiedades" class="properties">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nuestras Fincas Destacadas</h2>
+                    <p class="section-desc">Explora nuestra colección curada de las mejores propiedades campestres disponibles para ti.</p>
+                </div>
+                
+                <div class="property-grid" id="property-grid">
+                    <!-- Las fincas se renderizarán dinámicamente aquí con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact">
+            <div class="container contact-container">
+                <div class="contact-info">
+                    <h2>Comienza tu sueño campestre</h2>
+                    <p>Déjanos tus datos o contáctanos directamente para agendar un recorrido por nuestras propiedades.</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Atención Personalizada</h3>
+                    <p><strong>WhatsApp Ejecutivo:</strong> 314 273 9197</p>
+                    <a href="https://wa.me/573142739197?text=Hola,%20estoy%20interesado%20en%20comprar%20una%20finca%20campestre" target="_blank" class="btn btn-outline" style="margin-top: 10px; border-width: 2px;">Enviar Mensaje</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Tu Finca Soñada. Todos los derechos reservados.</p>
+            <p><a href="admin.html" class="admin-link">Acceso Admin</a></p>
+        </div>
+    </footer>
+
+    <!-- Archivos JavaScript -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

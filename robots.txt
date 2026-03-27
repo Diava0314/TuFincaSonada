@@ -1,0 +1,6 @@
+# TuFincaSoñada - Robots
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://tu-finca-sonada.vercel.app/sitemap.xml

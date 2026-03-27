@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tu Finca Soñada</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Estilos específicos para el admin */
+        body { background-color: #f0f2f5; }
+        .admin-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+        .admin-area {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        @media (max-width: 900px) {
+            .admin-area {
+                grid-template-columns: 1fr;
+            }
+        }
+        .admin-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--color-text-main);
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Tabla de administración */
+        .admin-table-container {
+            overflow-x: auto;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .admin-table th, .admin-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+        .admin-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--color-text-muted);
+        }
+        .admin-table tr:hover {
+            background-color: #fafbfc;
+        }
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 5px;
+            transition: all 0.2s;
+        }
+        .btn-toggle { background: #e9ecef; color: #495057; }
+        .btn-toggle:hover { background: #dde2e6; }
+        .btn-toggle.is-sold { background: #fff3cd; color: #856404; }
+        .btn-delete { background: #ffeeba; color: #856404; }
+        .btn-delete:hover { background: #ffd04b; color: #fff; }
+        .btn-delete.danger { background: #f8d7da; color: #721c24; }
+        .btn-delete.danger:hover { background: #dc3545; color: #fff; }
+
+        .thumbnail { width: 60px; height: 40px; object-fit: cover; border-radius: 4px; }
+
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a2c23 100%);
+        }
+        .login-card {
+            background: white;
+            padding: 45px 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+        .login-card h1 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+        .login-card .login-subtitle {
+            color: var(--color-text-muted);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .login-card .form-group {
+            text-align: left;
+        }
+        .login-card .form-control {
+            padding: 12px 16px;
+            font-size: 1rem;
+        }
+        .login-error {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: none;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .login-card .btn-primary {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.05rem;
+            margin-top: 10px;
+        }
+        .admin-content { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <h1>Tu Finca<span style="color: var(--color-accent); font-style: italic;">Soñada</span></h1>
+            <p class="login-subtitle">Panel de Administración</p>
+            <div id="login-error" class="login-error"></div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Correo Electrónico</label>
+                    <input type="email" id="login-email" class="form-control" required placeholder="admin@tufinca.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" class="form-control" required placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <button type="submit" id="login-btn" class="btn btn-primary">Ingresar</button>
+            </form>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #999;">Acceso exclusivo para administradores autorizados.</p>
+        </div>
+    </div>
+
+    <!-- Contenido Admin (oculto hasta autenticación) -->
+    <div id="admin-content" class="admin-content">
+        <header class="admin-header">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 style="color: white; font-size: 1.8rem; margin: 0; font-family: 'Inter', sans-serif;">Gestión - Tu Finca Soñada</h1>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <a href="index.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color: white;">Ver Sitio Público</a>
+                    <button id="logout-btn" class="btn btn-outline" style="border-color: rgba(255,100,100,0.6); color: #ffaaaa; cursor: pointer;">Cerrar Sesión</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="admin-area">
+                <!-- Formulario de Agregar -->
+                <div class="admin-card">
+                    <h2 style="font-size: 1.5rem; margin-bottom: 20px;">Agregar Nueva Finca</h2>
+                    <form id="add-finca-form">
+                        <div class="form-group">
+                            <label for="finca-title">Título de la Propiedad *</label>
+                            <input type="text" id="finca-title" class="form-control" required placeholder="Ej: Finca Los Rosales">
+                        </div>
+                        <div class="form-group">
+                            <label for="finca-price">Precio (Solo número, las comas se pondrán solas) *</label>
+                            <input type="text" id="finca-price" class="form-control" required placeholder="Ej: 500000000">
+                        </div>
+                        <div class="form-group">
+                            <label for="finca-location">Ubicación *</label>
+                            <input type="text" id="finca-location" class="form-control" required placeholder="Ej: Villeta, Cundinamarca">
+                        </div>
+                        <div class="form-group">
+                            <label for="finca-area">Área *</label>
+                            <input type="text" id="finca-area" class="form-control" required placeholder="Ej: 2.5 Hectáreas o 5000 m²">
+                        </div>
+                        <div class="form-group">
+                            <label for="finca-bedrooms">Habitaciones</label>
+                            <input type="number" id="finca-bedrooms" class="form-control" placeholder="Ej: 4">
+                        </div>
+                        <div class="form-group">
+                            <label for="finca-images-file">Fotografías de la Finca <span id="img-required-asterisk">*</span> (Archivos locales de tu PC)</label>
+                            <input type="file" id="finca-images-file" class="form-control" multiple accept="image/*">
+                            <small id="img-help-text" style="color: #666; font-size: 0.8rem; display: block; margin-top: 5px;">Selecciona una o varias fotos. El sistema las optimizará automáticamente para no agotar la memoria.</small>
+                            <div id="image-preview" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
+                            <div id="image-size-warning" style="display: none; margin-top: 8px; padding: 8px 12px; background: #fff3cd; color: #856404; border-radius: 6px; font-size: 0.85rem;">⚠️ Las imágenes son muy pesadas. Intenta con menos fotos o con fotos de menor resolución.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="finca-desc">Descripción *</label>
+                            <textarea id="finca-desc" class="form-control" rows="4" required placeholder="Describe los detalles, beneficios y estructura de la propiedad..."></textarea>
+                        </div>
+                        <input type="hidden" id="edit-finca-id" value="">
+                        <button type="submit" id="submit-finca-btn" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 10px;">Publicar Finca</button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="width: 100%; font-size: 1rem; margin-top: 10px; display: none;">Cancelar Edición</button>
+                    </form>
+                </div>
+
+                <!-- Listado Admin -->
+                <div class="admin-card">
+                    <h2 style="font-size: 1.5rem; margin-bottom: 20px;">Fincas Publicadas</h2>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Título y Ubicación</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body">
+                                <!-- Filas generadas por JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
