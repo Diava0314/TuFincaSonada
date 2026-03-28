@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (err.code === 'auth/invalid-email') {
                     msg = 'El formato del correo no es válido.';
                 } else if (err.code === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.' || err.message?.includes('API key not valid')) {
-                    msg = '⚠️ Error de configuración: La API Key no tiene permisos de autenticación. Ve a Google Cloud Console → Credenciales → Tu API Key → Restricciones de API → Agrega "Identity Toolkit API" y "Token Service API".';
+                    msg = '⚠️ Error de configuración o de Restricción de Dominio: Firebase bloqueó el acceso porque estás ejecutando la web localmente y tu API Key solo acepta peticiones desde Vercel. Entra a Google Cloud Console → Credenciales → Tu API Key → Añade "127.0.0.1" o quita temporalmente la restricción de sitio web, o prueba directamente en tu web subida a Vercel.';
                 }
                 errorDiv.textContent = msg;
                 errorDiv.style.display = 'block';

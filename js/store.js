@@ -16,7 +16,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCfLmGES-YP9iwWtxQZHIzECfKyzTsKZiQ",
+  apiKey: "AIzaSyCfLmGES-YP9iwWtxQZHIzECfKyzTsKzIQ",
   authDomain: "tu-finca-sonada.firebaseapp.com",
   projectId: "tu-finca-sonada",
   storageBucket: "tu-finca-sonada.firebasestorage.app",
