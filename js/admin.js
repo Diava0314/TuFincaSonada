@@ -314,10 +314,10 @@ function renderAdminTable() {
             </td>
             <td style="display:flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap;">
                 <button class="action-btn btn-toggle ${finca.sold ? 'is-sold' : ''}" onclick="window.reToggleSold('${finca.id}', ${finca.sold})">
-                    ${finca.sold ? 'Marcar Disponible' : 'Marcar Vendida'}
+                    ${finca.sold ? '✓ Disponible' : '✗ Vendida'}
                 </button>
-                <button class="action-btn" onclick="window.reEdit('${finca.id}')" style="background:#f39c12; color:white; border:none; padding:8px 12px; border-radius:4px; font-size:0.85rem; cursor:pointer; font-weight:600;">Editar</button>
-                <button class="action-btn btn-delete danger" onclick="window.reDelete('${finca.id}')">Eliminar</button>
+                <button class="action-btn" onclick="window.reEdit('${finca.id}')" style="background:#fff3e0; color:#e65100; border:1.5px solid #ffcc80; border-radius:6px; padding:7px 14px; font-size:0.8rem; cursor:pointer; font-weight:600;">✏️ Editar</button>
+                <button class="action-btn btn-delete danger" onclick="window.reDelete('${finca.id}')">🗑️ Eliminar</button>
             </td>
         `;
         tbody.appendChild(tr);

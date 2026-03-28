@@ -10,101 +10,225 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <style>
-        /* Estilos específicos para el admin */
-        body { background-color: #f0f2f5; }
-        .admin-header {
-            background: var(--color-primary);
-            color: white;
-            padding: 20px 0;
-            margin-bottom: 40px;
+        /* ======================================
+           SISTEMA DE DISEÑO - PANEL ADMIN
+           ====================================== */
+        
+        body { 
+            background-color: #f0f2f5; 
+            background-image: 
+                radial-gradient(at 20% 0%, rgba(42, 75, 56, 0.04) 0%, transparent 50%),
+                radial-gradient(at 80% 100%, rgba(212, 163, 115, 0.04) 0%, transparent 50%);
+            min-height: 100vh;
         }
+
+        /* --- Header del Admin --- */
+        .admin-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a3a28 100%);
+            color: white;
+            padding: 22px 0;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 20px rgba(42, 75, 56, 0.3);
+            border-bottom: 3px solid var(--color-accent);
+        }
+
+        /* --- Grid Principal --- */
         .admin-area {
             display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 30px;
+            grid-template-columns: minmax(320px, 1fr) minmax(0, 2.2fr);
+            gap: 28px;
             margin-bottom: 60px;
+            align-items: start;
         }
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .admin-area {
                 grid-template-columns: 1fr;
             }
         }
+
+        /* --- Cards con profundidad --- */
         .admin-card {
             background: white;
-            padding: 25px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-sm);
+            padding: 0;
+            border-radius: 14px;
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.06),
+                0 6px 16px rgba(0, 0, 0, 0.06),
+                0 12px 28px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
         }
+        .admin-card:hover {
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.08),
+                0 8px 20px rgba(0, 0, 0, 0.08),
+                0 16px 36px rgba(0, 0, 0, 0.06);
+        }
+        .admin-card-header {
+            padding: 18px 25px;
+            border-bottom: 1px solid #e8ecef;
+            background: linear-gradient(to right, #f8faf9, #ffffff);
+        }
+        .admin-card-header h2 {
+            font-size: 1.3rem;
+            margin: 0;
+            color: var(--color-primary);
+            font-family: var(--font-heading);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .admin-card-header h2 .card-icon {
+            font-size: 1.4rem;
+        }
+        .admin-card-body {
+            padding: 25px;
+        }
+
+        /* --- Formulario --- */
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
         .form-group label {
             display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
+            margin-bottom: 6px;
+            font-weight: 600;
             color: var(--color-text-main);
+            font-size: 0.88rem;
+            letter-spacing: 0.02em;
         }
         .form-control {
             width: 100%;
-            padding: 10px 15px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+            padding: 11px 15px;
+            border: 1.5px solid #d5dbe1;
+            border-radius: 8px;
             font-family: inherit;
+            font-size: 0.95rem;
+            background: #fafbfc;
+            transition: all 0.25s ease;
+            color: var(--color-text-main);
         }
         .form-control:focus {
             outline: none;
             border-color: var(--color-accent);
-            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+            background: #ffffff;
+            box-shadow: 0 0 0 3.5px rgba(212, 163, 115, 0.18);
+        }
+        .form-control::placeholder {
+            color: #a8b2bd;
         }
         textarea.form-control {
             resize: vertical;
             min-height: 100px;
         }
-        
-        /* Tabla de administración */
+
+        /* --- Tabla de administración --- */
         .admin-table-container {
             overflow-x: auto;
+            margin: 0 -25px -25px -25px;
+            padding: 0;
         }
         .admin-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
-        }
-        .admin-table th, .admin-table td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-            font-size: 0.95rem;
         }
         .admin-table th {
-            background-color: #f8f9fa;
-            font-weight: 600;
-            color: var(--color-text-muted);
+            padding: 13px 18px;
+            text-align: left;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #6b7a8d;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: #f4f6f8;
+            border-bottom: 2px solid #e2e7ec;
+            white-space: nowrap;
         }
-        .admin-table tr:hover {
+        .admin-table td {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.92rem;
+            border-bottom: 1px solid #eef1f4;
+            vertical-align: middle;
+        }
+        .admin-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        .admin-table tbody tr:nth-child(even) {
             background-color: #fafbfc;
         }
-        .action-btn {
-            padding: 6px 12px;
-            border-radius: 4px;
-            border: none;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-            margin-right: 5px;
-            transition: all 0.2s;
+        .admin-table tbody tr:hover {
+            background-color: #f0f5f2;
         }
-        .btn-toggle { background: #e9ecef; color: #495057; }
-        .btn-toggle:hover { background: #dde2e6; }
-        .btn-toggle.is-sold { background: #fff3cd; color: #856404; }
-        .btn-delete { background: #ffeeba; color: #856404; }
-        .btn-delete:hover { background: #ffd04b; color: #fff; }
-        .btn-delete.danger { background: #f8d7da; color: #721c24; }
-        .btn-delete.danger:hover { background: #dc3545; color: #fff; }
+        .admin-table tbody tr:last-child td {
+            border-bottom: none;
+        }
 
-        .thumbnail { width: 60px; height: 40px; object-fit: cover; border-radius: 4px; }
+        /* --- Botones de Acción (tabla) --- */
+        .action-btn {
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .btn-toggle { 
+            background: #e9f5ee; 
+            color: #2a6b3e; 
+            border-color: #c3e0ce;
+        }
+        .btn-toggle:hover { 
+            background: #d4edda; 
+            border-color: #a3d4b5;
+            box-shadow: 0 2px 8px rgba(42, 107, 62, 0.15);
+        }
+        .btn-toggle.is-sold { 
+            background: #fff8e1; 
+            color: #8a6d0b; 
+            border-color: #f0dfa0;
+        }
+        .btn-toggle.is-sold:hover { 
+            background: #fff3cd; 
+            border-color: #e6cc6e;
+        }
+        .btn-delete { 
+            background: #ffeeba; 
+            color: #856404; 
+            border-color: #f0dfa0;
+        }
+        .btn-delete:hover { 
+            background: #ffd04b; 
+            color: #fff; 
+            border-color: #ffc107;
+        }
+        .btn-delete.danger { 
+            background: #fce4e8; 
+            color: #991b2d; 
+            border-color: #f0c2ca;
+        }
+        .btn-delete.danger:hover { 
+            background: #dc3545; 
+            color: #fff; 
+            border-color: #dc3545;
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+        }
 
-        /* Login Screen */
+        .thumbnail { 
+            width: 64px; 
+            height: 48px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            border: 2px solid #e8ecef;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        /* --- Login Screen --- */
         .login-screen {
             min-height: 100vh;
             display: flex;
@@ -115,11 +239,14 @@
         .login-card {
             background: white;
             padding: 45px 40px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-lg);
+            border-radius: 16px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.15),
+                0 2px 8px rgba(0, 0, 0, 0.08);
             max-width: 420px;
             width: 100%;
             text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .login-card h1 {
             font-family: var(--font-heading);
@@ -140,13 +267,16 @@
             font-size: 1rem;
         }
         .login-error {
-            color: #dc3545;
-            font-size: 0.9rem;
+            color: #991b2d;
+            font-size: 0.88rem;
             margin-bottom: 15px;
             display: none;
-            background: #f8d7da;
-            padding: 10px;
-            border-radius: 6px;
+            background: #fce4e8;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #f0c2ca;
+            text-align: left;
+            line-height: 1.5;
         }
         .login-card .btn-primary {
             width: 100%;
@@ -195,62 +325,70 @@
             <div class="admin-area">
                 <!-- Formulario de Agregar -->
                 <div class="admin-card">
-                    <h2 style="font-size: 1.5rem; margin-bottom: 20px;">Agregar Nueva Finca</h2>
-                    <form id="add-finca-form">
-                        <div class="form-group">
-                            <label for="finca-title">Título de la Propiedad *</label>
-                            <input type="text" id="finca-title" class="form-control" required placeholder="Ej: Finca Los Rosales">
-                        </div>
-                        <div class="form-group">
-                            <label for="finca-price">Precio (Solo número, las comas se pondrán solas) *</label>
-                            <input type="text" id="finca-price" class="form-control" required placeholder="Ej: 500000000">
-                        </div>
-                        <div class="form-group">
-                            <label for="finca-location">Ubicación *</label>
-                            <input type="text" id="finca-location" class="form-control" required placeholder="Ej: Villeta, Cundinamarca">
-                        </div>
-                        <div class="form-group">
-                            <label for="finca-area">Área *</label>
-                            <input type="text" id="finca-area" class="form-control" required placeholder="Ej: 2.5 Hectáreas o 5000 m²">
-                        </div>
-                        <div class="form-group">
-                            <label for="finca-bedrooms">Habitaciones</label>
-                            <input type="number" id="finca-bedrooms" class="form-control" placeholder="Ej: 4">
-                        </div>
-                        <div class="form-group">
-                            <label for="finca-images-file">Fotografías de la Finca <span id="img-required-asterisk">*</span> (Archivos locales de tu PC)</label>
-                            <input type="file" id="finca-images-file" class="form-control" multiple accept="image/*">
-                            <small id="img-help-text" style="color: #666; font-size: 0.8rem; display: block; margin-top: 5px;">Selecciona una o varias fotos. El sistema las optimizará automáticamente para no agotar la memoria.</small>
-                            <div id="image-preview" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
-                            <div id="image-size-warning" style="display: none; margin-top: 8px; padding: 8px 12px; background: #fff3cd; color: #856404; border-radius: 6px; font-size: 0.85rem;">⚠️ Las imágenes son muy pesadas. Intenta con menos fotos o con fotos de menor resolución.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="finca-desc">Descripción *</label>
-                            <textarea id="finca-desc" class="form-control" rows="4" required placeholder="Describe los detalles, beneficios y estructura de la propiedad..."></textarea>
-                        </div>
-                        <input type="hidden" id="edit-finca-id" value="">
-                        <button type="submit" id="submit-finca-btn" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 10px;">Publicar Finca</button>
-                        <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="width: 100%; font-size: 1rem; margin-top: 10px; display: none;">Cancelar Edición</button>
-                    </form>
+                    <div class="admin-card-header">
+                        <h2><span class="card-icon">📝</span> Agregar Nueva Finca</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <form id="add-finca-form">
+                            <div class="form-group">
+                                <label for="finca-title">Título de la Propiedad *</label>
+                                <input type="text" id="finca-title" class="form-control" required placeholder="Ej: Finca Los Rosales">
+                            </div>
+                            <div class="form-group">
+                                <label for="finca-price">Precio (Solo número, las comas se pondrán solas) *</label>
+                                <input type="text" id="finca-price" class="form-control" required placeholder="Ej: 500,000,000">
+                            </div>
+                            <div class="form-group">
+                                <label for="finca-location">Ubicación *</label>
+                                <input type="text" id="finca-location" class="form-control" required placeholder="Ej: Villeta, Cundinamarca">
+                            </div>
+                            <div class="form-group">
+                                <label for="finca-area">Área *</label>
+                                <input type="text" id="finca-area" class="form-control" required placeholder="Ej: 2.5 Hectáreas o 5,000 m²">
+                            </div>
+                            <div class="form-group">
+                                <label for="finca-bedrooms">Habitaciones</label>
+                                <input type="number" id="finca-bedrooms" class="form-control" placeholder="Ej: 4">
+                            </div>
+                            <div class="form-group">
+                                <label for="finca-images-file">Fotografías de la Finca <span id="img-required-asterisk">*</span></label>
+                                <input type="file" id="finca-images-file" class="form-control" multiple accept="image/*">
+                                <small id="img-help-text" style="color: #7a8694; font-size: 0.8rem; display: block; margin-top: 6px;">Selecciona una o varias fotos desde tu PC. Se optimizarán automáticamente.</small>
+                                <div id="image-preview" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
+                                <div id="image-size-warning" style="display: none; margin-top: 8px; padding: 10px 14px; background: #fff8e1; color: #8a6d0b; border-radius: 8px; font-size: 0.85rem; border: 1px solid #f0dfa0;">⚠️ Las imágenes son muy pesadas. Intenta con menos fotos o con fotos de menor resolución.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="finca-desc">Descripción *</label>
+                                <textarea id="finca-desc" class="form-control" rows="4" required placeholder="Describe los detalles, beneficios y estructura de la propiedad..."></textarea>
+                            </div>
+                            <input type="hidden" id="edit-finca-id" value="">
+                            <button type="submit" id="submit-finca-btn" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; margin-top: 12px; padding: 14px;">Publicar Finca</button>
+                            <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="width: 100%; font-size: 1rem; margin-top: 10px; display: none;">Cancelar Edición</button>
+                        </form>
+                    </div>
                 </div>
 
                 <!-- Listado Admin -->
                 <div class="admin-card">
-                    <h2 style="font-size: 1.5rem; margin-bottom: 20px;">Fincas Publicadas</h2>
-                    <div class="admin-table-container">
-                        <table class="admin-table">
-                            <thead>
-                                <tr>
-                                    <th>Imagen</th>
-                                    <th>Título y Ubicación</th>
-                                    <th>Estado</th>
-                                    <th>Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-table-body">
-                                <!-- Filas generadas por JS -->
-                            </tbody>
-                        </table>
+                    <div class="admin-card-header">
+                        <h2><span class="card-icon">🏡</span> Fincas Publicadas</h2>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="admin-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Imagen</th>
+                                        <th>Propiedad</th>
+                                        <th>Estado</th>
+                                        <th style="text-align: center;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-table-body">
+                                    <!-- Filas generadas por JS -->
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
